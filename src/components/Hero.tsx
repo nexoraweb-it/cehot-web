@@ -24,9 +24,10 @@ export function Hero() {
         <motion.h1 {...fade(0.2)} className="mt-2 font-display text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
           Kültürümüzü <span className="text-[#D4AF37]">Adımlarla</span> Yaşatıyoruz
         </motion.h1>
-        <motion.p {...fade(0.4)} className="mt-6 max-w-2xl text-lg leading-relaxed text-[#FAF6F0]/85">
-          Çekmeköy'deki eğitim camiasının bir araya geldiği topluluğumuzda Anadolu halk oyunlarını disiplinle çalışır, sahnede birlikte
-          nefes alırız. Sıfırdan başlayabilirsiniz; yeriniz halkada.
+        <motion.p {...fade(0.4)} className="mt-6 max-w-2xl text-base leading-relaxed text-[#FAF6F0]/85 sm:text-lg">
+          Çekmeköy ve çevre ilçelerimizden halk oyunları sevdalılarının bir araya geldiği topluluğumuzda, Anadolu’nun halk danslarını özveriyle ve
+          yöresinin uzman eğitmenleriyle çalışır, sahne heyecanını hep birlikte yaşarız. İster çok tecrübeli olun ister ilk defa başlayın; Yeriniz Tam da
+          Burası, ÇEHOT…
         </motion.p>
 
         <motion.div {...fade(0.55)} className="mt-10 flex flex-wrap items-center justify-center gap-4">
