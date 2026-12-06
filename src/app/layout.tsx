@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/seo";
 
 const display = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
 const sans = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
@@ -13,10 +14,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "ÇEHOT — Çekmeköy Eğitimcileri Halk Oyunları Topluluğu",
   description:
     "Çekmeköy'deki eğitimcilerin öncülüğünde Anadolu halk oyunları kültürünü disiplinle yaşatan topluluk. Her seviyeden katılımcıya açık — ön başvuru formunu doldurun.",
-  openGraph: { title: "ÇEHOT — Halk Oyunları Topluluğu", description: "Bir araya gelelim, kültürümüzü birlikte oynayalım.", locale: "tr_TR", type: "website" },
+  openGraph: { title: "ÇEHOT — Halk Oyunları Topluluğu", description: "Bir araya gelelim, kültürümüzü birlikte oynayalım.", locale: "tr_TR", type: "website", url: SITE_URL, siteName: "ÇEHOT" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
