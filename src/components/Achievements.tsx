@@ -4,13 +4,12 @@ import Image from "next/image";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// Fotoğraflar: public/images/memories/ (1–5 ve 7–21). Yeni fotoğraf eklemek için dosyayı koyup listeye bir satır ekleyin.
+// Fotoğraflar: public/images/memories/ (1–3, 5, 7–21; 4 ve 6 kaldırıldı). Yeni fotoğraf eklemek için dosyayı koyup listeye bir satır ekleyin.
 type Slide = { src: string; label: string; note: string };
 const captioned: Slide[] = [
   { src: "/images/memories/1.jpg", label: "Prova Anı", note: "Haftalık çalışmalarımızdan" },
   { src: "/images/memories/2.jpg", label: "Yemek Buluşması", note: "Topluluk ailemizle keyifli akşam yemeği" },
   { src: "/images/memories/3.jpg", label: "ÇEHOT Ruhu", note: "Her detayda topluluk izi" },
-  { src: "/images/memories/4.jpg", label: "Adım Adım Uyum", note: "Birlikte ritim tutuyoruz" },
   { src: "/images/memories/5.jpg", label: "Topluluk Buluşması", note: "Eğitim camiası bir arada" },
 ];
 const more: Slide[] = [
