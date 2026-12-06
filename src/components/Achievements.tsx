@@ -4,8 +4,8 @@ import Image from "next/image";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// Fotoğraflar: public/images/memories/ (1–5 başlıklı, 7–21 başlıksız). Yeni fotoğraf eklemek için dosyayı koyup listeye bir satır ekleyin.
-type Slide = { src: string; label?: string; note?: string };
+// Fotoğraflar: public/images/memories/ (1–5 ve 7–21). Yeni fotoğraf eklemek için dosyayı koyup listeye bir satır ekleyin.
+type Slide = { src: string; label: string; note: string };
 const captioned: Slide[] = [
   { src: "/images/memories/1.jpg", label: "Prova Anı", note: "Haftalık çalışmalarımızdan" },
   { src: "/images/memories/2.jpg", label: "Yemek Buluşması", note: "Topluluk ailemizle keyifli akşam yemeği" },
@@ -13,9 +13,25 @@ const captioned: Slide[] = [
   { src: "/images/memories/4.jpg", label: "Adım Adım Uyum", note: "Birlikte ritim tutuyoruz" },
   { src: "/images/memories/5.jpg", label: "Topluluk Buluşması", note: "Eğitim camiası bir arada" },
 ];
-const plain: Slide[] = Array.from({ length: 15 }, (_, k) => ({ src: `/images/memories/${k + 7}.jpg` }));
-const slides: Slide[] = [...captioned, ...plain];
-const altOf = (x: Slide) => (x.label ? `${x.label} — ${x.note}` : "ÇEHOT sahne anısı");
+const more: Slide[] = [
+  { src: "/images/memories/7.jpg", label: "Kulis Buluşması", note: "Heyecan zirvede" },
+  { src: "/images/memories/8.jpg", label: "Doğada Sofra", note: "Ailecek keyifli buluşma" },
+  { src: "/images/memories/9.jpg", label: "Sahne Zamanı", note: "Adımlar birlikte" },
+  { src: "/images/memories/10.jpg", label: "Hazırlık Günü", note: "Malzemeleri düzenliyoruz" },
+  { src: "/images/memories/11.jpg", label: "Atölye Zamanı", note: "El emeğiyle süsler" },
+  { src: "/images/memories/12.jpg", label: "Kostüm Düzeni", note: "Her parça yerli yerinde" },
+  { src: "/images/memories/13.jpg", label: "Neşeli Poz", note: "Renkli eteklerle" },
+  { src: "/images/memories/14.jpg", label: "ÇEHOT Ailesi", note: "Sahnede hep birlikte" },
+  { src: "/images/memories/15.jpg", label: "Perde Öncesi", note: "Kulisteki son rötuşlar" },
+  { src: "/images/memories/16.jpg", label: "Formamızla", note: "ÇEHOT’lu bir kare" },
+  { src: "/images/memories/17.jpg", label: "Prova Havası", note: "Adımlar için buluştuk" },
+  { src: "/images/memories/18.jpg", label: "Sahne Kareleri", note: "Gösterimizden anlar" },
+  { src: "/images/memories/19.jpg", label: "Gösteri Sonrası", note: "Sahnede bir aradayız" },
+  { src: "/images/memories/20.jpg", label: "Akşam Planı", note: "Fikirler ve sohbet" },
+  { src: "/images/memories/21.jpg", label: "Halka Oyunu", note: "Ortadan bakış" },
+];
+const slides: Slide[] = [...captioned, ...more];
+const altOf = (x: Slide) => `${x.label} — ${x.note}`;
 
 export function Achievements() {
   const [[i, dir], setPage] = useState<[number, number]>([0, 0]);
@@ -56,12 +72,10 @@ export function Achievements() {
               {/* Arka plan: aynı fotoğrafın bulanık hâli (kenar boşluklarını doldurur); ön plan: kırpmadan tam görsel */}
               <Image src={s.src} alt="" aria-hidden fill sizes="96px" quality={30} className="pointer-events-none select-none scale-125 object-cover opacity-60 blur-2xl" draggable={false} />
               <Image src={s.src} alt={altOf(s)} fill sizes="(min-width:640px) 384px, 288px" className="pointer-events-none select-none object-contain" priority={i === 0} draggable={false} />
-              {s.label && (
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5 pt-24 text-[#FAF6F0]">
-                  <span className="block font-display text-2xl font-bold drop-shadow">{s.label}</span>
-                  <span className="text-sm text-[#D4AF37] drop-shadow">{s.note}</span>
-                </figcaption>
-              )}
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5 pt-24 text-[#FAF6F0]">
+                <span className="block font-display text-2xl font-bold drop-shadow">{s.label}</span>
+                <span className="text-sm text-[#D4AF37] drop-shadow">{s.note}</span>
+              </figcaption>
             </motion.figure>
           </AnimatePresence>
         </div>
