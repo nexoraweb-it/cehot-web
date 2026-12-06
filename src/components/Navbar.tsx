@@ -29,9 +29,12 @@ export function Navbar() {
           ))}
           <li><a href="#basvuru" className="btn-gold !px-5 !py-2 text-sm">Aramıza Katıl</a></li>
         </ul>
-        <button className="text-cream md:hidden" aria-label={open ? "Menüyü kapat" : "Menüyü aç"} onClick={() => setOpen(!open)}>
-          {open ? <X /> : <Menu />}
-        </button>
+        <div className="flex items-center gap-3 md:hidden">
+          <a href="#basvuru" onClick={() => setOpen(false)} className="whitespace-nowrap rounded-full bg-gold px-3.5 py-1.5 text-xs font-bold text-ink shadow-md transition hover:bg-gold-light">Aramıza Katıl</a>
+          <button className="text-cream" aria-label={open ? "Menüyü kapat" : "Menüyü aç"} aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </nav>
       {open && (
         <ul className="space-y-1 px-5 pb-5 md:hidden">

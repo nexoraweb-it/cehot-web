@@ -1,4 +1,4 @@
-import { Download, LogOut } from "lucide-react";
+import { ArrowLeft, Download, LogOut } from "lucide-react";
 import { adminConfigured, isAdmin } from "@/lib/auth";
 import { listApplications } from "@/lib/db";
 import { experienceLabels } from "@/lib/site";
@@ -44,7 +44,8 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           <input className="field !w-72" name="q" defaultValue={sp.q} placeholder="İsim, e-posta, telefon, not…" />
           <button className="btn-gold !py-2.5">Ara</button>
         </form>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <a href="/" className="inline-flex items-center gap-2 rounded-full border border-gold-dark/50 bg-gold/15 px-4 py-2 text-sm font-semibold text-ink hover:bg-gold/30"><ArrowLeft size={16} />Ana Sayfa</a>
           <a href="/api/admin/export" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-sm font-semibold hover:bg-ink/5"><Download size={16} />CSV</a>
           <form method="POST" action="/api/admin/logout"><button className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-cream"><LogOut size={16} />Çıkış</button></form>
         </div>
