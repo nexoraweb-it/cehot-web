@@ -22,7 +22,11 @@ export function Footer() {
       {/* Alt bar: 3 eşit sütun, ortadaki öğe sayfanın tam ortasında */}
       <div className="border-t border-[#D4AF37]/40 bg-[#380A11]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-3 px-5 py-4 text-center text-xs leading-relaxed text-[#FAF6F0]/70 sm:text-sm md:grid-cols-3">
-          <p className="md:text-left">© 2026 ÇEHOT — Çekmeköy Eğitimcileri Halk Oyunları Topluluğu. Tüm hakları saklıdır.</p>
+          <p className="md:text-left">
+            {/* Mobilde tek satır: tam ad zaten footer'ın üstünde yazıyor */}
+            <span className="whitespace-nowrap md:hidden">© 2026 ÇEHOT. Tüm hakları saklıdır.</span>
+            <span className="hidden md:inline">© 2026 ÇEHOT — Çekmeköy Eğitimcileri Halk Oyunları Topluluğu. Tüm hakları saklıdır.</span>
+          </p>
           <Link href="/admin" className="inline-flex items-center justify-center gap-1.5 text-xs text-[#FAF6F0] opacity-65 transition hover:text-[#D4AF37] hover:opacity-100 md:justify-self-center">
             <Lock size={12} aria-hidden /> Reserved Area
           </Link>
