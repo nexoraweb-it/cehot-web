@@ -35,3 +35,18 @@ Vercel'de dosya sistemi kalıcı değildir; başvurular için bir Postgres verit
 Notlar:
 - `ADMIN_PASSWORD` veya `SESSION_SECRET` tanımlı değilse canlıda admin girişi kapalı kalır.
 - Form ve giriş için hız sınırı bellek içidir; sunucusuz ortamda örnek başına çalışır (temel koruma).
+
+## Telegram bildirimleri
+
+Yeni başvuru kaydedilince `TELEGRAM_CHAT_IDS` içindeki herkese Telegram mesajı gider. Mesaj gönderilemese bile başvuru kaydedilir.
+
+1. `TELEGRAM_BOT_TOKEN` değişkenini Vercel'de (ve yerelde `.env.local`'da) tanımlayın. Token'ı koda yazmayın; depo herkese açıktır.
+2. Webhook'u bir kez kaydedin (siteniz yayında olmalı; `ALAN_ADI` ve `TOKEN`'ı kendinizinkilerle değiştirin):
+   ```
+   https://api.telegram.org/botTOKEN/setWebhook?url=https://ALAN_ADI/api/telegram-webhook
+   ```
+   İsteğe bağlı `TELEGRAM_WEBHOOK_SECRET` kullanıyorsanız sonuna `&secret_token=DEĞER` ekleyin.
+3. Bildirim alacak kişiler bota herhangi bir mesaj yazar; bot onlara **Chat ID** numaralarını yanıtlar.
+4. Bu numaraları virgülle ayırıp `TELEGRAM_CHAT_IDS`'e yazın (`123456789,987654321`) ve yeniden deploy edin.
+
+`GET /api/telegram-webhook`, son mesaj atan sohbetleri JSON olarak listeler (yalnızca admin girişi açıkken; bellek içi ve en iyi çaba, sunucusuz ortamda boş dönebilir).

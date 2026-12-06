@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { applicationSchema } from "@/lib/schema";
 import { createApplication, newId } from "@/lib/db";
+import { notifyApplication } from "@/lib/telegram";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,8 @@ export async function POST(req: Request) {
   const now = new Date().toISOString();
   try {
     const saved = await createApplication({ id: newId(), ...d, createdAt: now });
+    // Bildirim hatası kaydı etkilemez (notifyApplication asla fırlatmaz). Sunucusuz ortamda yanıttan önce beklenir.
+    await notifyApplication(saved);
     return NextResponse.json({ ok: true, id: saved.id }, { status: 201 });
   } catch (e) {
     console.error("Başvuru kaydedilemedi:", e);
