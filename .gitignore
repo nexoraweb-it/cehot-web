@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+
+# Ortam değişkenleri (admin parolası vb.) — şablon hariç
+.env*
+!.env.example
+
+# Başvuru verileri (kişisel veri) ve yedekleri
+data/*
+!data/.gitkeep
+
+next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store

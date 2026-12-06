@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  ::selection { background: #c8923a; color: #1c1210; }
+  :focus-visible { outline: 2px solid #c8923a; outline-offset: 3px; }
+}
+
+@layer components {
+  .btn-gold { @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 font-semibold text-ink shadow-lg transition hover:bg-gold-light hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream/40 px-7 py-3.5 font-semibold text-cream transition hover:bg-cream/10; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.28em] text-gold-dark; }
+  .field { @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink/35 transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40; }
+}
+
+.kilim {
+  background-image:
+    linear-gradient(45deg, rgba(200,146,58,.14) 25%, transparent 25%, transparent 75%, rgba(200,146,58,.14) 75%),
+    linear-gradient(45deg, rgba(200,146,58,.14) 25%, transparent 25%, transparent 75%, rgba(200,146,58,.14) 75%);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

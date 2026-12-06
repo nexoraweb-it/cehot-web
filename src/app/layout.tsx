@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+
+const display = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
+const sans = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
+
+export const metadata: Metadata = {
+  title: "ÇEHOT — Çekmeköy Eğitimcileri Halk Oyunları Topluluğu",
+  description:
+    "Çekmeköy'deki eğitimcilerin öncülüğünde Anadolu halk oyunları kültürünü disiplinle yaşatan topluluk. Her seviyeden katılımcıya açık — ön başvuru formunu doldurun.",
+  openGraph: { title: "ÇEHOT — Halk Oyunları Topluluğu", description: "Bir araya gelelim, kültürümüzü birlikte oynayalım.", locale: "tr_TR", type: "website" },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="tr" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
