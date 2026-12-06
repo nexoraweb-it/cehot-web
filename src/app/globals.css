@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  /* Sayfa geneli pinch-zoom kapalı (iOS, viewport kısıtını yok sayar); yalnızca sertifika kendi içinde yakınlaşır */
+  html { scroll-behavior: smooth; touch-action: pan-x pan-y; }
   body { @apply bg-cream text-ink font-sans antialiased; }
   ::selection { background: #c8923a; color: #1c1210; }
   :focus-visible { outline: 2px solid #c8923a; outline-offset: 3px; }
