@@ -9,16 +9,11 @@ export function About() {
         <span aria-hidden="true" className="mx-auto mt-8 block h-px w-16 bg-gold" />
       </Reveal>
 
-      <Reveal delay={0.1} className="mx-auto mt-10 max-w-3xl">
-        <p className="text-lg leading-relaxed text-ink-soft">
-          ÇEHOT, Çekmeköy’de 2025 yılında Çekmeköy ve çevre ilçelerde görev yapan ya da görev yapmış eğitim camiasının, halk oyunlarımızı
-          yaşatması için kurulmuş sosyal bir topluluktur. Atatürk’ün izinde ve Cumhuriyet’in kültürel mirasına sahip çıkan bir anlayışla,
-          herhangi bir kâr amacı gütmeden halk oyunlarımızı yaşatmak ve yaymak için çalışır.
-        </p>
-        <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-          Eğitim camiası için doğsa da yoğun ilgiyle tüm halka hitap eder; yıl sonu gösterileri ve sosyal sorumluluk projeleriyle
-          (2026'da LÖSEV yararına yapılan gösteri dahil) yardım kuruluşlarına destek olmaya büyüyen ailesiyle devam eder.
-        </p>
+      <Reveal delay={0.1} className="mx-auto mt-10 max-w-3xl space-y-5">
+        <p className="text-lg leading-relaxed text-ink-soft">ÇEHOT, Çekmeköy’de 2025 yılında Çekmeköy ve çevre ilçelerde görev yapan eğitim camiasının, halk oyunlarımızı yaşatması için kurduğu sosyal bir topluluktur.</p>
+        <p className="text-lg leading-relaxed text-ink-soft">ÇEHOT; Atatürk’ün izinde ve Cumhuriyet’in kültürel mirasına sahip çıkan bir anlayışla, herhangi bir kâr amacı gütmeden halk oyunlarımızı yaşatmak ve yaymak için çalışır.</p>
+        <p className="text-lg leading-relaxed text-ink-soft">Her ne kadar eğitim camiası için doğsa da, son yıllarda vatandaşlarımızın yoğun ilgisi sonucu, tüm halkımıza hitap etmeye başlamıştır.</p>
+        <p className="text-lg leading-relaxed text-ink-soft">Yıl sonu gösterileri ve sosyal sorumluluk projeleriyle, yardım kuruluşlarına destek olmaya, her zaman devam edecektir.</p>
       </Reveal>
 
       <Reveal delay={0.2}>
