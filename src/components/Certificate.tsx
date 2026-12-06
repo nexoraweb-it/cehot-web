@@ -89,7 +89,7 @@ export function Certificate() {
         <span>LÖSEV Yaşam Sertifikası</span>
         {zoomed
           ? <button type="button" onClick={reset} className="rounded-full border border-gold/60 px-3 py-0.5 text-xs font-semibold text-gold-light transition hover:bg-gold hover:text-ink">Sıfırla</button>
-          : <span className="text-xs text-cream/40">İki parmakla veya çift dokunarak yakınlaştırın</span>}
+          : null}
       </figcaption>
     </figure>
   );
