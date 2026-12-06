@@ -4,33 +4,38 @@ import Image from "next/image";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// Fotoğraflar: public/images/memories/ (1–3, 5, 7–21; 4 ve 6 kaldırıldı). Yeni fotoğraf eklemek için dosyayı koyup listeye bir satır ekleyin.
-type Slide = { src: string; label: string; note: string };
-const captioned: Slide[] = [
-  { src: "/images/memories/1.jpg", label: "Prova Anı", note: "Haftalık çalışmalarımızdan" },
-  { src: "/images/memories/2.jpg", label: "Yemek Buluşması", note: "Topluluk ailemizle keyifli akşam yemeği" },
-  { src: "/images/memories/3.jpg", label: "ÇEHOT Ruhu", note: "Her detayda topluluk izi" },
-  { src: "/images/memories/5.jpg", label: "Topluluk Buluşması", note: "Eğitim camiası bir arada" },
+// Fotoğraflar: public/images/memories/ (adlarda 4 ve 6 yok: biri tekrar, biri kaldırıldı). Yeni fotoğraf için dosyayı koyup listeye bir satır ekleyin.
+const ETIKET = {
+  kulis: "Sahne arkası",
+  prova: "Provalardan",
+  sahne: "Sahne coşkusu",
+  hazirlik: "Gösteri hazırlıkları",
+  yemek: "Çehot yemeği",
+} as const;
+type Slide = { src: string; label: string };
+const photo = (n: number, label: string): Slide => ({ src: `/images/memories/${n}.jpg`, label });
+const slides: Slide[] = [
+  photo(1, ETIKET.prova),
+  photo(2, ETIKET.hazirlik),
+  photo(3, ETIKET.yemek),
+  photo(5, ETIKET.hazirlik),
+  photo(7, ETIKET.kulis),
+  photo(8, ETIKET.yemek),
+  photo(9, ETIKET.sahne),
+  photo(10, ETIKET.hazirlik),
+  photo(11, ETIKET.hazirlik),
+  photo(12, ETIKET.hazirlik),
+  photo(13, ETIKET.sahne),
+  photo(14, ETIKET.sahne),
+  photo(15, ETIKET.kulis),
+  photo(16, ETIKET.kulis),
+  photo(17, ETIKET.prova),
+  photo(18, ETIKET.sahne),
+  photo(19, ETIKET.sahne),
+  photo(20, ETIKET.hazirlik),
+  photo(21, ETIKET.kulis),
 ];
-const more: Slide[] = [
-  { src: "/images/memories/7.jpg", label: "Kulis Buluşması", note: "Heyecan zirvede" },
-  { src: "/images/memories/8.jpg", label: "Doğada Sofra", note: "Ailecek keyifli buluşma" },
-  { src: "/images/memories/9.jpg", label: "Sahne Zamanı", note: "Adımlar birlikte" },
-  { src: "/images/memories/10.jpg", label: "Hazırlık Günü", note: "Malzemeleri düzenliyoruz" },
-  { src: "/images/memories/11.jpg", label: "Atölye Zamanı", note: "El emeğiyle süsler" },
-  { src: "/images/memories/12.jpg", label: "Kostüm Düzeni", note: "Her parça yerli yerinde" },
-  { src: "/images/memories/13.jpg", label: "Neşeli Poz", note: "Renkli eteklerle" },
-  { src: "/images/memories/14.jpg", label: "ÇEHOT Ailesi", note: "Sahnede hep birlikte" },
-  { src: "/images/memories/15.jpg", label: "Perde Öncesi", note: "Kulisteki son rötuşlar" },
-  { src: "/images/memories/16.jpg", label: "Formamızla", note: "ÇEHOT’lu bir kare" },
-  { src: "/images/memories/17.jpg", label: "Prova Havası", note: "Adımlar için buluştuk" },
-  { src: "/images/memories/18.jpg", label: "Sahne Kareleri", note: "Gösterimizden anlar" },
-  { src: "/images/memories/19.jpg", label: "Gösteri Sonrası", note: "Sahnede bir aradayız" },
-  { src: "/images/memories/20.jpg", label: "Akşam Planı", note: "Fikirler ve sohbet" },
-  { src: "/images/memories/21.jpg", label: "Ekip Oyunu", note: "Sahne öncesi son kare" },
-];
-const slides: Slide[] = [...captioned, ...more];
-const altOf = (x: Slide) => `${x.label} — ${x.note}`;
+const altOf = (x: Slide) => `${x.label} — ÇEHOT sahne anısı`;
 
 export function Achievements() {
   const [[i, dir], setPage] = useState<[number, number]>([0, 0]);
@@ -73,7 +78,6 @@ export function Achievements() {
               <Image src={s.src} alt={altOf(s)} fill sizes="(min-width:640px) 384px, 288px" className="pointer-events-none select-none object-contain" priority={i === 0} draggable={false} />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5 pt-24 text-[#FAF6F0]">
                 <span className="block font-display text-2xl font-bold drop-shadow">{s.label}</span>
-                <span className="text-sm text-[#D4AF37] drop-shadow">{s.note}</span>
               </figcaption>
             </motion.figure>
           </AnimatePresence>
