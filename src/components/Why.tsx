@@ -1,12 +1,13 @@
-import { CalendarDays, Clock, MapPin, Medal, Sparkles, Theater } from "lucide-react";
+import { CalendarDays, Clock, MapPin } from "lucide-react";
+import { Certificate } from "./Certificate";
 import { Reveal } from "./Reveal";
 import { site } from "@/lib/site";
 
 const reasons = [
-  { icon: Medal, title: "Gösteri ve Sosyal Sorumluluk", text: "Yıl sonu gösterileri ve yardım kuruluşları yararına projelerle sahne deneyimini anlamlı kılarız." },
-  { icon: Theater, title: "Sahne Disiplini", text: "Düzenli prova, ortak ritim ve sahne bilinciyle çalışır; her gösteriye hazırlıklı çıkarız." },
-  { icon: Sparkles, title: "Sıfırdan Başlayanlara Uygun", text: "Temel adımlardan figürlere kademeli program. Daha önce hiç oynamamış olmanız sorun değil." },
-  { icon: CalendarDays, title: "Sosyalleşme", text: "Provalardan sonra sohbet, ortak etkinlikler ve yolculuklarla kalıcı dostluklar." },
+  "Gösteri ve Sosyal Sorumluluk",
+  "Sahne Disiplini",
+  "Sıfırdan Başlayanlara Uygun",
+  "Sosyalleşme",
 ];
 
 export function Why() {
@@ -17,18 +18,20 @@ export function Why() {
           <p className="eyebrow !text-gold-light">Neden ÇEHOT?</p>
           <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold md:text-5xl">Düzenli, disiplinli ve sıcacık bir çalışma ortamı.</h2>
         </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        <Reveal delay={0.05} className="mt-12">
+          <Certificate />
+        </Reveal>
+        <div className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:gap-5">
           {reasons.map((r, i) => (
-            <Reveal key={r.title} delay={i * 0.08}>
-              <div className="flex h-full gap-5 rounded-2xl border border-cream/10 bg-cream/5 p-6">
-                <r.icon className="mt-1 shrink-0 text-gold" size={28} />
-                <div><h3 className="font-display text-xl font-bold">{r.title}</h3><p className="mt-1 leading-relaxed text-cream/75">{r.text}</p></div>
-              </div>
+            <Reveal key={r} delay={i * 0.06}>
+              <p className="flex h-full min-h-[4.5rem] items-center justify-center rounded-2xl border border-cream/10 bg-cream/5 px-3 py-4 text-center font-display text-base font-bold leading-snug sm:min-h-[5.5rem] sm:px-6 sm:text-xl">
+                {r}
+              </p>
             </Reveal>
           ))}
         </div>
-        <Reveal delay={0.1}>
-          <div className="mt-10 rounded-3xl bg-gradient-to-r from-[#4A0E17] to-[#2B070D] p-8 text-center">
+        <Reveal delay={0.1} className="mt-14">
+          <div className="rounded-3xl bg-gradient-to-r from-[#4A0E17] to-[#2B070D] p-8 text-center">
             <h3 className="font-display text-2xl font-bold text-[#FAF6F0]">Çalışma Düzeni</h3>
             <div className="mx-auto mt-8 grid max-w-5xl gap-8 md:grid-cols-3 md:divide-x md:divide-[#FAF6F0]/15">
               <div className="px-4">
