@@ -27,7 +27,7 @@ const more: Slide[] = [
   { src: "/images/memories/18.jpg", label: "Sahne Kareleri", note: "Gösterimizden anlar" },
   { src: "/images/memories/19.jpg", label: "Gösteri Sonrası", note: "Sahnede bir aradayız" },
   { src: "/images/memories/20.jpg", label: "Akşam Planı", note: "Fikirler ve sohbet" },
-  { src: "/images/memories/21.jpg", label: "Halka Oyunu", note: "Ortadan bakış" },
+  { src: "/images/memories/21.jpg", label: "Ekip Oyunu", note: "Sahne öncesi son kare" },
 ];
 const slides: Slide[] = [...captioned, ...more];
 const altOf = (x: Slide) => `${x.label} — ${x.note}`;
