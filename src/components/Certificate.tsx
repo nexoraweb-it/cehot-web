@@ -20,10 +20,10 @@ export function Certificate() {
 
   return (
     <>
-      <figure className="mx-auto w-full max-w-2xl">
+      <figure className="mx-auto w-[92%] max-w-[37.5rem] sm:w-full">
         <button type="button" onClick={() => setOpen(true)} aria-label="Sertifikayı büyüt"
           className="group relative block w-full rounded-2xl border border-gold/60 bg-cream/5 p-2 shadow-2xl shadow-black/40 ring-1 ring-cream/10 transition hover:border-gold sm:p-3">
-          <Image src="/images/losev.jpg" alt={ALT} width={1034} height={765} sizes="(min-width: 768px) 672px, 92vw"
+          <Image src="/images/losev.jpg" alt={ALT} width={1034} height={765} sizes="(min-width: 768px) 600px, 92vw"
             className="h-auto w-full rounded-lg" />
           <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-xs font-semibold text-cream opacity-90 backdrop-blur transition group-hover:bg-gold group-hover:text-ink sm:bottom-6 sm:right-6">
             <ZoomIn size={14} aria-hidden /> Büyüt

@@ -14,9 +14,9 @@ export function Why() {
   return (
     <section id="neden" className="bg-ink py-24 text-cream">
       <div className="mx-auto max-w-6xl px-5">
-        <Reveal>
+        <Reveal className="text-center">
           <p className="eyebrow !text-gold-light">Neden ÇEHOT?</p>
-          <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold md:text-5xl">Düzenli, disiplinli ve sıcacık bir çalışma ortamı.</h2>
+          <h2 className="mx-auto mt-3 max-w-2xl font-display text-4xl font-bold md:text-5xl">Düzenli, sıcak kâr amacı gütmeyen bir çalışma ortamı.</h2>
         </Reveal>
         <Reveal delay={0.05} className="mt-12">
           <Certificate />
