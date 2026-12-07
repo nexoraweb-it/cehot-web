@@ -21,8 +21,9 @@ export function Hero() {
 
       <div className="relative mx-auto flex max-w-3xl flex-col items-center">
         <CehotAnimatedLogo className="mb-8 w-60 sm:w-72" />
-        <motion.h1 {...fade(0.2)} className="mt-2 font-display text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
-          Kültürümüzü <span className="text-[#D4AF37]">Adımlarla</span> Yaşatıyoruz
+        <motion.h1 {...fade(0.2)} className="mt-2 text-balance font-display text-[clamp(1.25rem,6.6vw,1.875rem)] font-semibold leading-tight sm:text-4xl md:text-5xl">
+          <span className="block whitespace-nowrap">Kültürümüzü <span className="text-[#D4AF37]">Adım Adım</span></span>
+          <span className="block whitespace-nowrap">Yaşıyor ve Yaşatıyoruz</span>
         </motion.h1>
         <motion.p {...fade(0.4)} className="mt-6 max-w-2xl text-base leading-relaxed text-[#FAF6F0]/85 sm:text-lg">
           Çekmeköy ve çevre ilçelerimizden halk oyunları sevdalılarının bir araya geldiği topluluğumuzda, Anadolu’nun halk danslarını özveriyle ve
