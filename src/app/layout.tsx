@@ -13,6 +13,9 @@ export const viewport: Viewport = {
   userScalable: false,
 };
 
+const DESCRIPTION =
+  "ÇEHOT — Çekmeköy'de halk oyunları kültürünü yaşayın, Anadolu danslarını öğrenin, sahne heyecanını paylaşın. ÇEHOT'ta yerinizi alın!";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
@@ -27,9 +30,8 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180" }],
   },
   title: "ÇEHOT — Çekmeköy Eğitimcileri Halk Oyunları Topluluğu",
-  description:
-    "Çekmeköy'deki eğitimcilerin öncülüğünde Anadolu halk oyunları kültürünü disiplinle yaşatan topluluk. Her seviyeden katılımcıya açık — ön başvuru formunu doldurun.",
-  openGraph: { title: "ÇEHOT — Halk Oyunları Topluluğu", description: "Bir araya gelelim, kültürümüzü birlikte oynayalım.", locale: "tr_TR", type: "website", url: SITE_URL, siteName: "ÇEHOT" },
+  description: DESCRIPTION,
+  openGraph: { title: "ÇEHOT — Halk Oyunları Topluluğu", description: DESCRIPTION, locale: "tr_TR", type: "website", url: SITE_URL, siteName: "ÇEHOT" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
