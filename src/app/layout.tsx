@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { SITE_URL } from "@/lib/seo";
+import { DESCRIPTION, SITE_URL } from "@/lib/seo";
 
 const display = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
 const sans = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
@@ -12,9 +12,6 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
 };
-
-const DESCRIPTION =
-  "ÇEHOT — Çekmeköy'de halk oyunları kültürünü yaşayın, Anadolu danslarını öğrenin, sahne heyecanını paylaşın. ÇEHOT'ta yerinizi alın!";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
