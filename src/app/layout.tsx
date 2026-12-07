@@ -16,6 +16,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
+  // ?v= önbellek kırmak içindir; ikon dosyaları değişirse artırın.
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=1", sizes: "48x48" },
+      { url: "/icon.png?v=1", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png?v=1", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png?v=1", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png?v=1", sizes: "180x180" }],
+  },
   title: "ÇEHOT — Çekmeköy Eğitimcileri Halk Oyunları Topluluğu",
   description:
     "Çekmeköy'deki eğitimcilerin öncülüğünde Anadolu halk oyunları kültürünü disiplinle yaşatan topluluk. Her seviyeden katılımcıya açık — ön başvuru formunu doldurun.",
