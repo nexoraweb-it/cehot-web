@@ -2,7 +2,7 @@ import { ArrowLeft, Download, LogOut } from "lucide-react";
 import { adminConfigured, isAdmin } from "@/lib/auth";
 import { listApplications } from "@/lib/db";
 import { experienceLabels } from "@/lib/site";
-import { waNumber } from "@/lib/phone";
+import { waLink } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Yönetim — ÇEHOT", robots: { index: false, follow: false } };
@@ -68,7 +68,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                 <td className="px-4 py-3 font-semibold">{r.fullName}</td>
                 <td className="whitespace-nowrap px-4 py-3">
                   <div>
-                    <a href={`https://wa.me/${waNumber(r.phone)}`} target="_blank" rel="noopener noreferrer" title="WhatsApp'ta aç"
+                    <a href={waLink(r.phone)} target="_blank" rel="noopener noreferrer" title="WhatsApp'ta aç"
                       className="underline decoration-ink/30 underline-offset-2 transition hover:text-[#128C7E] hover:decoration-[#128C7E]">{r.phone}</a>
                   </div>
                   {r.email && <div className="mt-0.5 text-ink/60">{r.email}</div>}

@@ -6,3 +6,11 @@ export function waNumber(raw: string): string {
   else if (d.length === 10) d = "90" + d;
   return d;
 }
+
+// Admin panelinden başvurana yazarken mesaj kutusuna hazır gelen metin.
+const WA_MESSAGE = [
+  "ÇEHOT’a gösterdiğiniz ilginiz ve katılım başvurunuz için teşekkür ederiz.",
+  "Grubumuza katılımınız için başvurunuza en yakın sürede cevap verilecektir. Öğrenmek istediğiniz başka bir konu varsa yardımcı olmaya hazırız.",
+].join("\n");
+
+export const waLink = (raw: string) => `https://wa.me/${waNumber(raw)}?text=${encodeURIComponent(WA_MESSAGE)}`;
